@@ -1,0 +1,38 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiHomeDecor", "MauiHomeDecor.csproj", "{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiHomeDecor.Api", "..\MauiHomeDecor.Api\MauiHomeDecor.Api.csproj", "{21C4D372-A722-4E32-9F6F-948EAFF0D5D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiHomeDecor.Shared", "..\MauiHomeDecor.Shared\MauiHomeDecor.Shared.csproj", "{7CD1FAB6-032A-4A19-A43E-8F7C4950950D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{323974C5-536F-4EF6-BF1C-224B1D1A6CE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21C4D372-A722-4E32-9F6F-948EAFF0D5D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21C4D372-A722-4E32-9F6F-948EAFF0D5D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21C4D372-A722-4E32-9F6F-948EAFF0D5D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21C4D372-A722-4E32-9F6F-948EAFF0D5D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CD1FAB6-032A-4A19-A43E-8F7C4950950D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CD1FAB6-032A-4A19-A43E-8F7C4950950D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CD1FAB6-032A-4A19-A43E-8F7C4950950D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CD1FAB6-032A-4A19-A43E-8F7C4950950D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8D523DB3-64F6-4DD2-8CAE-82FB4EDC789F}
+	EndGlobalSection
+EndGlobal

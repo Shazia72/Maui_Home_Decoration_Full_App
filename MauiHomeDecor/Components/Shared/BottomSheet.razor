@@ -1,0 +1,36 @@
+﻿<div>
+	<div class="offcanvas-header">
+		<h5 class="offcanvas-title">Title</h5>
+		<button type="button" class="btn-close text-reset" aria-label="Close">close</button>
+	</div>
+	<div class="offcanvas-body small">
+		ChildContent
+	</div>
+</div>
+<div class="offcanvas-backdrop fade show" onclick="Close"></div>
+
+@code {
+	[Parameter, EditorRequired]
+	public string Title { get; set; }
+
+	[Parameter, EditorRequired]
+	public RenderFragment ChildContent { get; set; }
+
+	[Parameter, EditorRequired]
+	public EventCallback OnClose { get; set; }
+
+	public string _className { get; set; }
+
+	// protected override Task OnInitialized()
+	// {
+	// 	return base.OnInitialized();
+	// }
+	private const int AnimationTime = 100;
+	protected override void OnAfterRender(bool firstRender)
+	{
+		base.OnAfterRender(firstRender);
+	}
+	private void Close(){
+
+	}
+}

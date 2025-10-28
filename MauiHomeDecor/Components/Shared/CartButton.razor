@@ -1,0 +1,41 @@
+﻿@using MauiHomeDecor.Services
+@using MauiHomeDecor.Shared.Dtos
+@inject CartService cartService
+
+
+@if (Product.Quantity == 0)
+{
+
+	<button type="button" class="btn-app mt-2" @onclick="Increment">Add To c Cart</button>
+}
+else
+{
+	<div class="d-flex">
+		<button class="btn-outline-app square right-radius-0" @onclick="Decrement">-</button>
+		<span class="d-flex align-items-center justify-content-center square bg-app-lighter text-white">@Product.Quantity</span>
+		<button class="btn-outline-app square left-radius-0" @onclick="Increment">+</button>
+	</div>
+}
+
+
+@code {
+	[Parameter, EditorRequired]
+	public ProductDto Product { get; set; }
+
+	public void Increment()
+	{
+		Product.Quantity++;
+		//StateHasChanged();
+		cartService.IncreaseQuantityAsync(Product);
+	}
+	public void Decrement()
+	{
+		if (Product.Quantity > 0)
+		{
+			Product.Quantity--;
+			//StateHasChanged();
+			cartService.DecreaseQuantityAsync(Product);
+		}
+		
+	}
+}

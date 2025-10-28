@@ -1,0 +1,103 @@
+﻿@page "/cart"
+@using MauiHomeDecor.Services
+@inject CartService cartService
+@inject NavigationManager navigationManager
+
+<SectionContent SectionName="PageTitle">
+	Cart
+</SectionContent>
+<SectionContent SectionName="toolBarItems">
+	<button type="button" class="btn btn-default btn-sm-white" @onclick="cartService.ClearCartAsync">Clear</button>
+</SectionContent>
+
+	<div class="container-fluid" style="padding-bottom: 76px;">
+		<div class="row">
+			@if (cartService.Items.Count == 0)
+			{
+				<div class="d-flex flex-column gap-2 justify-content-center align-items-center mt-5">
+					<label class="">No Items in the Cart</label>
+					<NavLink href="/" class="btn-outline-app">View Products</NavLink>
+				</div>
+			}
+			else
+			{
+				@foreach (var item in cartService.Items)
+				{
+					<div class="col-12 mb-3 bg-white p-3">
+						<div class="hstack gap-2">
+							<div class="product-info flex-grow-0 d-flex align-items-center w-100">
+								<img class="product-img" src="@item.ImageUrl" style="height: 40px; width:40px;" alt="img" />
+								<div class="d-flex flex-column flex-grow-1 ms-2">
+									<div class="d-flex justify-content-between align-items-center">
+										<label class="product-name text-app-dark fw-bold">@item.Name</label>
+										<div class="d-flex">
+											<button class="btn-outline-app square right-radius-0" @onclick="() => cartService.DecreaseCartItemQuantity(item)">-</button>
+											<span class="d-flex align-items-center justify-content-center square bg-app-lighter text-white">@item.Quantity</span>
+											<button class="btn-outline-app square left-radius-0" @onclick="()=> cartService.IncreaseCartItemQuantity(item)">+</button>
+										</div>
+									</div>
+									<hr style="margin: 8px;"/>
+									<div class="d-flex justify-content-between align-content-center">
+									<label class="">@item.Quantity x @item.Price.ToString("C")/@item.Unit</label>
+									<label class="text-app-dark fw-bold">@item.Amount.ToString("c")</label>
+									</div>
+								</div>
+							</div>
+							<div class="vr"> </div>
+							<div class="delete-btn" @onclick="()=> cartService.RemoveItem(item)">
+								<i class="bx bx-sm bx-trash text-danger"></i>
+							</div>
+						</div>
+					</div>
+				}
+			}
+		</div>
+	</div>
+
+@if(cartService.Items.Count >0)
+{
+	<div class="position-fixed d-flex bg-app-primary justify-content-between align-items-center continue-box" @onclick="ContinueCheckout">
+		<div class="d-flex flex-column text-white">
+			<label class="h5 fw-bold">Total : @cartService.TotalAmount.ToString("c")</label>
+			<span>Total Items: @cartService.Count</span>
+		</div>
+		<button type="button" class="btn btn-app bg-white text-app-primary continue-btn" style="color: var(--app-primary);">Continue</button>
+	</div>
+}
+
+	<style>
+		.product-info{
+
+		}
+		.product-img{
+			height:40px;
+			width:40px;
+		}
+		.delete-btn{
+
+		}
+		.continue-box{
+		bottom: calc(var(--tabbar-height) + 5px);
+		left:50%;
+		transform: translateX(-50%);
+		padding: 10px 25px;
+		width: calc(100vw - 50px);
+		height: 50px;
+		border-radius: 38px;
+		box-shadow: 0 0 10px black;
+		}
+		.continue-btn{
+			color: var(--app-primary);
+			height:40px;
+			border-radius:20px;
+			width:100px;
+		}
+	</style>
+
+@code {
+
+	private void ContinueCheckout()
+	{
+		navigationManager.NavigateTo("/login");
+	}
+}

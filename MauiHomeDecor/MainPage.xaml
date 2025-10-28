@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiHomeDecor"
+             xmlns:components="clr-namespace:MauiHomeDecor.Components"
+             xmlns:service="clr-namespace:MauiHomeDecor.Services"
+             x:Class="MauiHomeDecor.MainPage"
+             x:DataType="service:AppState">
+    <Grid>
+        <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
+            <BlazorWebView.RootComponents>
+                <RootComponent Selector="#app" ComponentType="{x:Type components:Routes}" />
+            </BlazorWebView.RootComponents>
+        </BlazorWebView>
+
+        <ActivityIndicator HorizontalOptions="Center" 
+                           IsRunning="{Binding IsBusy}"
+                           VerticalOptions="Center"
+                           />
+    </Grid>
+    
+
+</ContentPage>

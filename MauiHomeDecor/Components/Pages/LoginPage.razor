@@ -1,0 +1,62 @@
+﻿@page "/login"
+@layout AuthLayout
+@inject NavigationManager navigationManager
+
+@inject IAuthApi authApi
+@inject AuthState authState
+@inject AppState appState
+
+<SectionContent SectionName="PageTitle">Login</SectionContent>
+
+<div class="">
+    <EditForm Model="_model" OnValidSubmit="LoginAsync">
+        <DataAnnotationsValidator />
+        <div class="mb-3">
+            <InputText @bind-Value="_model.UserName" placeholder="Enter User Name" class="form-control app-entry" />
+            <ValidationMessage For="() => _model.UserName" class="text-danger"/>
+        </div>
+        <div class="mb-3">
+            <InputText @bind-Value="_model.PasswordHash" placeholder="Enter Password" class="form-control app-entry" />
+            <ValidationMessage For="() => _model.PasswordHash" class="text-danger" />
+        </div>
+        <div class="mb-3 d-grid">
+            <button class="btn btn-app" type="submit">Login</button>
+        </div>
+
+        <div class="my-3 hstack gap-2">
+            <hr style="width: calc(50% - 42px);"/>
+            <span style="width: 84px;">New User?</span>
+            <hr style="width: calc(50% - 42px);" />
+        </div>
+        <div class="d-grid">
+            <NavLink href="/register" class="btn btn-outline-app">Register</NavLink>
+        </div>
+
+    </EditForm>
+</div>
+
+@code {
+    private LoginDto _model = new();
+    private async Task LoginAsync()
+    {
+        appState.ShowLoader();
+        try
+        {
+            var result = await authApi.LoginAsync(_model);
+            if (!result.IsSuccess)
+            {
+                await MauiInterop.AlertAsync(result.Error, "Error");
+                return;
+            }
+            
+           
+            navigationManager.NavigateTo("/", replace: true);//authState.RedirectUrlFromLogin
+            // authState.RedirectUrlFromLogin = "/";
+        }
+        finally
+        {
+            appState.HideLoader();
+        }
+
+	}
+}

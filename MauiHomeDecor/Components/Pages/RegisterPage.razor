@@ -1,0 +1,67 @@
+﻿@page "/register"
+@layout AuthLayout
+
+@inject IAuthApi authApi
+@inject AppState appState
+@inject NavigationManager navigationManager
+
+<SectionContent SectionName="PageTitle">
+	Register
+</SectionContent>
+
+<EditForm Model="_model" OnValidSubmit="RegisterAsync">
+	<DataAnnotationsValidator/>
+    <div class="mb-3">
+        <InputText @bind-Value="_model.Name" placeholder="Enter User Name" class="form-control app-entry" />
+        <ValidationMessage For="() => _model.Name" class="text-danger" />
+    </div>
+    <div class="mb-3">
+        <InputText @bind-Value="_model.Email" placeholder="Enter Email" class="form-control app-entry" />
+        <ValidationMessage For="() => _model.Email" class="text-danger" />
+    </div>
+    <div class="mb-3">
+        <InputText @bind-Value="_model.Mobile" placeholder="Enter Mobile Number" class="form-control app-entry" />
+        @* <ValidationMessage For="() => _model.Mobile" class="text-danger" /> *@
+    </div>
+    <div class="mb-3">
+        <InputText @bind-Value="_model.PasswordHash" placeholder="Enter Password" class="form-control app-entry" />
+        <ValidationMessage For="()=>_model.PasswordHash" class="text-danger"/>
+    </div>
+    <div class="mb-3 d-grid">
+        <button class="btn btn-app" type="submit">Register</button>
+    </div>
+
+     <div class="my-3 hstack gap-2">
+            <hr style="width: calc(50% - 58px);"/>
+            <span style="width: 116px;" class="text-center">Existing User?</span>
+            <hr style="width: calc(50% - 58px);" />
+        </div>
+        <div class="d-grid">
+            <NavLink href="/login" class="btn btn-outline-app">Login</NavLink>
+        </div>
+
+</EditForm>
+
+@code{
+    private UserDto _model = new();
+
+    private async Task RegisterAsync()
+    {
+        appState.ShowLoader();
+        try
+        {
+            var apiResult = await authApi.RegisterAsync(_model);
+            if (!apiResult.IsSuccess)
+            {
+                await MauiInterop.AlertAsync(apiResult.Error, "Error");
+                return;
+            }
+            await MauiInterop.ShowToastAsync("user registered successfully.");
+            navigationManager.NavigateTo("/login", replace: true);
+        }
+        finally
+        {
+            appState.HideLoader();
+        }
+    }
+}

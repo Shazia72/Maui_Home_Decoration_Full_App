@@ -1,0 +1,97 @@
+﻿@using MauiHomeDecor.Shared
+@implements IDisposable
+@inject NavigationManager navigationManager
+@using MauiHomeDecor.Components.Shared
+
+<div class="tabbar bg-app-primary text-white">
+    @foreach(var menu in menuItems)
+    {
+        var iconClassPrefix ="bx";
+        var activeClass = "text-secondary";
+        if (@menu.url == _selectedPage)
+        {
+            iconClassPrefix = "bxs";
+            activeClass = "text-app-primary";
+        }
+        <div class="tabbar-item d-flex flex-column position-relative @activeClass" onclick="@menu.onTap">
+            <i class="icon bx @iconClassPrefix-@menu.icon"></i>
+            <span class="title">@menu.label</span>
+            @if (menu.url == PageRoutes.Cart)
+            {
+                <CartBadge />
+            }
+        </div>
+       
+    }
+</div>
+
+<style>
+    .tabbar {
+        height: var(--tabbar-height);
+        position: fixed;
+        z-index: 10;
+        bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        left:0;
+        right:0;
+        width:100%;
+        padding:8px 0;
+        background-color:white;
+        box-shadow: 0 0 2px gray;
+
+    }
+    .tabbar-item{
+        justify-content: center;
+        align-items:center;
+    }
+    .title{
+        font-size:14px;
+    }
+    .text-secondry{
+
+    }
+
+</style>
+
+@code {
+    private MenuItem[] menuItems = [];
+    private string _selectedPage = PageRoutes.Home;
+    protected override void OnInitialized()
+    {
+        menuItems = [
+        new("Home", "home",PageRoutes.Home, () => navigationManager.NavigateTo(PageRoutes.Home)),
+        new("Cart", "cart",PageRoutes.Cart, () => navigationManager.NavigateTo(PageRoutes.Cart)),
+        new("Profile", "user",PageRoutes.Profile, () => navigationManager.NavigateTo(PageRoutes.Profile)),
+        new("Order", "edit",PageRoutes.Orders, () => navigationManager.NavigateTo(PageRoutes.Orders)),
+        new("Help", "help-circle",PageRoutes.Help, () => navigationManager.NavigateTo(PageRoutes.Help)),
+    ];
+
+        navigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        _selectedPage = e.Location.Replace(navigationManager.BaseUri,"/");
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        navigationManager.LocationChanged -= OnLocationChanged;
+    }
+
+    private record MenuItem(string label, string icon,string url, Action onTap);
+
+    private static class PageRoutes
+    {
+        public const string Home ="/";
+        public const string Cart = "/cart";
+        public const string Orders = "/orders";
+        public const string Profile = "/profile";
+        public const string Help = "/help";
+
+    }
+}
+
